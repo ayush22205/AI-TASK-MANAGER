@@ -1,12 +1,6 @@
 # AI-Powered Task Manager API
 
-A production-ready REST API built with **FastAPI** and **PostgreSQL**, featuring JWT authentication, full Task CRUD, and **AI-powered productivity tools** using Groq (LLaMA 3.3).
-
----
-
-## 🚀 Live Demo
-
-> Run locally or with Docker — see setup instructions below.
+A REST API built with **FastAPI** and **PostgreSQL**, featuring JWT authentication, full Task CRUD, and **AI-powered productivity tools** using Groq (GPT-OSS 120B).
 
 ---
 
@@ -28,7 +22,7 @@ A production-ready REST API built with **FastAPI** and **PostgreSQL**, featuring
 | Backend | FastAPI, Python 3.11 |
 | Database | PostgreSQL, SQLAlchemy ORM |
 | Authentication | JWT (python-jose), bcrypt (passlib) |
-| AI | Groq API (LLaMA 3.3 70B) |
+| AI | Groq API (GPT-OSS 120B) |
 | Frontend | HTML5, CSS3, JavaScript |
 | DevOps | Docker, Docker Compose |
 | Tools | Git, VS Code |
@@ -49,6 +43,7 @@ ai-task-manager/
 ├── requirements.txt  # Python dependencies
 ├── Dockerfile        # Docker image configuration
 ├── docker-compose.yml# Multi-container setup
+├── .env.example      # Template for .env
 └── .env              # Environment variables (not committed)
 ```
 
@@ -99,14 +94,12 @@ Make sure Docker Desktop is running, then:
 
 ```bash
 git clone https://github.com/ayush22205/ai-task-manager.git
-cd ai-task-manager
+cd ai-task-manager/Fastapi
 ```
 
-Create a `.env` file:
-```env
-DATABASE_URL=postgresql://postgres:yourpassword@db:5432/taskmanager
-SECRET_KEY=your_secret_key_here
-GROQ_API_KEY=your_groq_api_key_here
+Copy the example file, then set your own values in `.env`:
+```bash
+cp .env.example .env
 ```
 
 Run:
@@ -124,7 +117,7 @@ Open browser: [http://localhost:8000/app](http://localhost:8000/app)
 
 ```bash
 git clone https://github.com/ayush22205/ai-task-manager.git
-cd ai-task-manager
+cd ai-task-manager/Fastapi
 
 # Create virtual environment
 python -m venv venv
@@ -163,7 +156,8 @@ FastAPI provides interactive API docs automatically:
 
 | Variable | Description |
 |----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string |
+| `POSTGRES_PASSWORD` | Database password used by Docker Compose |
+| `DATABASE_URL` | PostgreSQL connection string (only needed without Docker) |
 | `SECRET_KEY` | JWT signing secret key |
 | `GROQ_API_KEY` | Groq API key (get free at console.groq.com) |
 

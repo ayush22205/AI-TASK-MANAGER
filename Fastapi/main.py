@@ -75,46 +75,6 @@ def get_me(current_user_email: str = Depends(verify_token), db: Session = Depend
     return user
 
 
-@app.get("/get_user/{username}", response_model=schemas.Response)
-def get_user(username: str, db: Session = Depends(get_db), current_user_email: str = Depends(verify_token)):
-    user = db.query(model.User).filter(model.User.username == username).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user
-
-
-@app.get("/get_all", response_model=list[schemas.Response])
-def get_all(db: Session = Depends(get_db), current_user_email: str = Depends(verify_token)):
-    return db.query(model.User).all()
-
-
-@app.put("/change_in_user/{username}", response_model=schemas.Response)
-def change_in_user(
-    username: str,
-    new_data: schemas.Create,
-    db: Session = Depends(get_db),
-    current_user_email: str = Depends(verify_token)
-):
-    existing_user = db.query(model.User).filter(model.User.username == username).first()
-    if not existing_user:
-        raise HTTPException(status_code=404, detail="User not found")
-    existing_user.username = new_data.username
-    existing_user.email = new_data.email
-    existing_user.hash_password = pwd_context.hash(new_data.hash_password)
-    db.commit()
-    db.refresh(existing_user)
-    return existing_user
-    
-
-@app.delete("/delete_user/{username}")
-def delete_user(username: str, db: Session = Depends(get_db), current_user_email: str = Depends(verify_token)):
-    user_to_delete = db.query(model.User).filter(model.User.username == username).first()
-    if not user_to_delete:
-        raise HTTPException(status_code=404, detail="User not found")
-    db.delete(user_to_delete)
-    db.commit()
-    return {"message": "User deleted successfully"}
-
 # ---------------------TASK ROUTES ------------------------------------
 
 @app.post("/tasks", response_model=schemas.TaskResponse)

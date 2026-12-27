@@ -1,8 +1,11 @@
 from sqlalchemy import  create_engine 
 from sqlalchemy.orm import declarative_base , sessionmaker 
-from datetime import datetime
+from dotenv import load_dotenv
+import os
 
-URL = "postgresql://postgres:ayush123@db:5432/taskmanager"
+load_dotenv()
+
+URL = os.environ["DATABASE_URL"]
 
 engine = create_engine(URL)
 

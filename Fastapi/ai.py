@@ -18,7 +18,7 @@ def suggest_priority(title: str, description: str = ""):
     """
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "user", "content": prompt}]
         )
         text = response.choices[0].message.content.strip()
@@ -38,7 +38,7 @@ def breakdown_goal(goal: str):
     """
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "user", "content": prompt}]
         )
         text = response.choices[0].message.content.strip()
@@ -63,7 +63,7 @@ def daily_summary(tasks: list):
     """
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "user", "content": prompt}]
         )
         text = response.choices[0].message.content.strip()
